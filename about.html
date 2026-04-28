@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<!-- INTERNAL CSS -->
+<style>
+
+/* GLOBAL */
+body {
+  background-color: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+section {
+  padding: 80px 0;
+}
+
+/* NAVBAR */
+.navbar {
+  background: rgba(0,0,0,0.85) !important;
+  transition: 0.3s;
+  color:white;
+}
+.navbar-brand img{
+    width:28px;
+    height:28px;
+    object-fit:contain;
+    margin-right:8px;
+}
+.navbar-brand {
+  color: #fff !important;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  color: #fff !important;
+  margin: 0 10px;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: #ccc !important;
+}
+
+/* HERO */
+.about-hero h1 {
+  font-size: 2.8rem;
+  font-weight: 600;
+}
+
+.hero-video {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* SECTIONS */
+.about-text,
+.mission {
+  background: #111;
+}
+
+/* FEATURES */
+.features i {
+  font-size: 35px;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+
+.features i:hover {
+  color: #0d6efd;
+  transform: scale(1.1);
+}
+
+/* VIDEO */
+.full-video video {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+/* STATS */
+.stats h2 {
+  font-size: 2.2rem;
+  font-weight: bold;
+}
+
+/* HOVER EFFECT */
+.features .col-md-4:hover {
+  transform: translateY(-5px);
+  transition: 0.3s;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+<div class="container">
+<a class="navbar-brand" href="#">
+<img src="images/pk.png">
+PakAuto
+</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center" id="navMenu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="brand.html">Brand</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Comparison</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Finance</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="about-hero mt-5 pt-5">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- Video Column with Pictory Embed -->
+      <div class="col-lg-7">
+        <div style="width: 100%; height: 100%; position: relative; padding-bottom: 56.25%;">
+          <iframe src="Rev_Up_Your_Next_Ride_with_PakAutos.mp4"
+            title="RevUpYourNextRidewit.mp4"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Text Column -->
+      <div class="col-lg-5">
+        <h1>Driven by Passion</h1>
+        <p>
+          We help you discover cars that match your lifestyle —
+          from speed to luxury, performance to efficiency.
+        </p>
+        <a href="#" class="btn btn-light">Explore Brands</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE ARE -->
+<section class="about-text text-center">
+  <div class="container">
+    <h2>Who We Are</h2>
+    <p>
+      A platform built for car enthusiasts to explore, compare,
+      and choose their perfect ride with confidence.
+    </p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features text-center">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-4">
+        <i class="bi bi-speedometer2"></i>
+        <h4>Performance Focused</h4>
+      </div>
+
+      <div class="col-md-4">
+        <i class="bi bi-gem"></i>
+        <h4>Luxury Insights</h4>
+      </div>
+
+      <div class="col-md-4">
+        <i class="bi bi-cpu"></i>
+        <h4>Smart Comparisons</h4>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- STATS -->
+<section class="stats text-center">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-4">
+        <h2>10+</h2>
+        <p>Cars Reviewed</p>
+      </div>
+
+      <div class="col-md-4">
+        <h2>10K+</h2>
+        <p>Users</p>
+      </div>
+
+      <div class="col-md-4">
+        <h2>100+</h2>
+        <p>Brands</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+  <div class="container">
+    <div class="row text-center">
+
+      <div class="col-md-6">
+        <h3>Our Mission</h3>
+        <p>To simplify car discovery for everyone.</p>
+      </div>
+
+      <div class="col-md-6">
+        <h3>Our Vision</h3>
+        <p>To become the ultimate automotive guide.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center p-4">
+  <p>© 2026 PakAuto. All rights reserved.</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- INTERNAL JS -->
+<script>
+let lastScroll = 0;
+const navbar = document.querySelector(".navbar");
+
+window.addEventListener("scroll", () => {
+  let current = window.pageYOffset;
+
+  if (current > lastScroll) {
+    navbar.style.top = "-80px";
+  } else {
+    navbar.style.top = "0";
+  }
+
+  lastScroll = current;
+});
+</script>
+
+</body>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Luxury Cars Gallery</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background:#0a0a0a;
+    color:#eaeaea;
+    font-family:'Segoe UI';
+}
+
+/* NAVBAR */
+.custom-navbar {
+    padding:15px 0;
+    background:#0a0a0a;
+    border-bottom:1px solid #222;
+}
+
+.nav-link {
+    color:white !important;
+    margin:0 12px;
+    position:relative;
+}
+
+.nav-link:hover { color:#ccc !important; }
+
+.nav-link.active::after,
+.nav-link:hover::after {
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:100%;
+    height:2px;
+    background:white;
+}
+
+.navbar-brand {
+    color:white !important;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+}
+
+.navbar-brand img{
+    width:28px;
+    height:28px;
+    object-fit:contain;
+    margin-right:8px;
+}
+
+/* FILTER */
+.filter-btn {
+    margin:5px;
+    border-radius:30px;
+    border-color:#444;
+    color:#ddd;
+}
+
+/* GRID */
+.card {
+    background:#111;
+    border:1px solid #222;
+    border-radius:16px;
+    overflow:hidden;
+    position:relative;
+    transition:0.3s;
+}
+.card:hover {
+    transform:translateY(-6px);
+    box-shadow:0 10px 30px rgba(255,255,255,0.05);
+}
+
+.card img {
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card-body h6 { color:#fff; }
+.card-body p { color:#bbb; }
+
+/* ❤️ HEART */
+.heart {
+    position:absolute;
+    top:10px;
+    right:15px;
+    font-size:20px;
+    cursor:pointer;
+    color:white;
+    transition:0.3s;
+}
+.heart.active { color:red; }
+
+/* BUTTONS */
+.btn-custom {
+    border-radius:30px;
+    font-size:12px;
+    padding:7px 16px;
+    font-weight:500;
+    transition:all 0.3s ease;
+}
+
+/* CONTACT */
+.btn-contact {
+    background:linear-gradient(135deg,#00ffcc,#00ccaa);
+    color:#000;
+    border:none;
+}
+.btn-contact:hover {
+    transform:translateY(-2px);
+    box-shadow:0 0 12px rgba(0,255,204,0.5);
+}
+
+/* DETAILS */
+.btn-details {
+    background:transparent;
+    color:#fff;
+    border:1px solid #555;
+}
+.btn-details:hover {
+    background:#222;
+    transform:translateY(-2px);
+    box-shadow:0 0 10px rgba(255,255,255,0.2);
+}
+
+/* MODAL */
+.custom-modal {
+    background:#111;
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid #222;
+}
+
+.modal-row {
+    display:flex;
+    height:420px;
+}
+
+.image-side {
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#000;
+}
+
+.image-side img {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.details-side {
+    flex:1;
+    padding:20px;
+    overflow-y:auto;
+}
+
+/* SCROLLBAR */
+.details-side::-webkit-scrollbar {
+    width:6px;
+}
+.details-side::-webkit-scrollbar-thumb {
+    background:#555;
+    border-radius:10px;
+}
+
+#modalDetails p { color:#ccc; margin-bottom:8px; }
+#modalDetails b { color:#fff; }
+#modalDetails hr { border-color:#333; margin:15px 0; }
+
+@media(max-width:768px){
+    .modal-row { flex-direction:column; height:auto; }
+    .image-side img { height:220px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+<div class="container">
+<a class="navbar-brand" href="#">
+<img src="images/pk.png">
+PakAuto
+</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse justify-content-center" id="navMenu">
+<ul class="navbar-nav">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link active" href="brand.html">Brands</a></li>
+<li class="nav-item"><a class="nav-link" href="compare.html">Comparison</a></li>
+<li class="nav-item"><a class="nav-link" href="finance.html">Finance</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- FILTER -->
+<div class="text-center my-3">
+<button class="btn btn-outline-light filter-btn" onclick="filterCars('all')">All</button>
+<button class="btn btn-outline-light filter-btn" onclick="filterCars('BMW')">BMW</button>
+<button class="btn btn-outline-light filter-btn" onclick="filterCars('Mercedes')">Mercedes</button>
+<button class="btn btn-outline-light filter-btn" onclick="filterCars('Audi')">Audi</button>
+<button class="btn btn-outline-light filter-btn" onclick="filterCars('Bugatti')">Bugatti</button>
+</div>
+
+<!-- GRID -->
+<div class="container">
+<div class="row" id="carContainer"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="carModal">
+<div class="modal-dialog modal-lg">
+<div class="modal-content custom-modal">
+
+<div class="modal-row">
+
+<div class="image-side">
+<img id="modalImg">
+</div>
+
+<div class="details-side">
+
+<div class="d-flex justify-content-between">
+<h4 id="modalTitle"></h4>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div id="modalDetails" class="mt-3"></div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// CARS
+const cars = [
+{brand:"BMW",name:"M2",img:"images/bmw m2.png",price:"₨ 1.75 Crore"},
+{brand:"BMW",name:"i8",img:"images/BMW I8.png",price:"₨ 3.9 Crore"},
+{brand:"BMW",name:"X5 M",img:"images/BMW X5 M.png",price:"₨ 3.07 Crore"},
+{brand:"BMW",name:"M3",img:"images/BMW M3.png",price:"₨ 2.07 Crore"},
+{brand:"BMW",name:"M4 Convertible",img:"images/bmw m4.png",price:"₨ 2.65 Crore"},
+
+{brand:"Mercedes",name:"AMG GT",img:"images/amg.png",price:"₨ 3.35 Crore"},
+{brand:"Mercedes",name:"S-Class",img:"images/s-class.png",price:"₨ 3.2 Crore"},
+{brand:"Mercedes",name:"G-Wagon",img:"images/g-wagon.png",price:"₨ 3.6 Crore"},
+{brand:"Mercedes",name:"C-Class",img:"images/benz c-class.png",price:"₨ 1.1 Crore"},
+{brand:"Mercedes",name:"E-Class",img:"images/benz e-class.png",price:"₨ 1.06 Crore"},
+
+{brand:"Audi",name:"A6",img:"images/audi a6.png",price:"₨ 1.67 Crore"},
+{brand:"Audi",name:"A7",img:"images/audi a7.png",price:"₨ 1.95 Crore"},
+{brand:"Audi",name:"A8",img:"images/audi a8.png",price:"₨ 2.5 Crore"},
+{brand:"Audi",name:"Q2",img:"images/audi q2.png",price:"₨ 97 Lakh"},
+{brand:"Audi",name:"Q3",img:"images/audi q3.png",price:"₨ 1.1 Crore"},
+
+{brand:"Bugatti",name:"Chiron",img:"images/chiran.png",price:"₨ 83 Crore"},
+{brand:"Bugatti",name:"Veyron",img:"images/veyron.png",price:"₨ 55 Crore"},
+{brand:"Bugatti",name:"Bolide",img:"images/bb.png",price:"₨ 139 Crore"},
+{brand:"Bugatti",name:"Divo",img:"images/bugatti divo.png",price:"₨ 139 Crore"},
+{brand:"Bugatti",name:"Mistral",img:"images/bugatti mistral.png",price:"₨ 139 Crore"}
+];
+
+// FILTER
+function filterCars(brand){
+    displayCars(brand);
+}
+
+// DISPLAY
+function displayCars(filter){
+    const container=document.getElementById("carContainer");
+    container.innerHTML="";
+    const filtered=filter==="all"?cars:cars.filter(c=>c.brand===filter);
+
+    filtered.forEach(car=>{
+        container.innerHTML+=`
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                <span class="heart">♥</span>
+                <img src="${car.img}">
+                <div class="card-body">
+                    <h6>${car.brand} ${car.name}</h6>
+                    <p>${car.price}</p>
+                    <div class="d-flex justify-content-between mt-2">
+                        <a href="contact.html" class="btn btn-custom btn-contact">Contact</a>
+                        <button class="btn btn-custom btn-details"
+                        onclick="showDetails('${car.brand}','${car.name}','${car.img}','${car.price}')">
+                        Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    });
+}
+
+// FULL DETAILS MODAL
+function showDetails(brand,name,img,price){
+    document.getElementById("modalTitle").innerText = brand + " " + name;
+    document.getElementById("modalImg").src = img;
+
+    document.getElementById("modalDetails").innerHTML = `
+    <p><b>Make & Model:</b> ${brand} ${name}</p>
+    <p><b>Year:</b> 2023</p>
+    <p><b>Type:</b> Luxury / Performance</p>
+    <p><b>Price:</b> ${price}</p>
+
+    <hr>
+
+    <p><b>Engine:</b> 3.0L / 4.0L Turbo Engine</p>
+    <p><b>Horsepower:</b> 400 – 1600 HP</p>
+    <p><b>Torque:</b> 500 – 1600 Nm</p>
+    <p><b>Drive:</b> AWD / RWD</p>
+    <p><b>Transmission:</b> Automatic</p>
+
+    <hr>
+
+    <p><b>Top Speed:</b> 250 – 400 km/h</p>
+    <p><b>0–100 km/h:</b> 2.5 – 4.0 sec</p>
+    <p><b>Mileage:</b> 8 – 15 km/l</p>
+    <p><b>Fuel Type:</b> Petrol / Hybrid</p>
+    <p><b>Fuel Tank:</b> 60–100 Litres</p>
+
+    <hr>
+
+    <p><b>Seating Capacity:</b> 2–5 Persons</p>
+    <p><b>Weight:</b> 1400–2200 kg</p>
+    <p><b>Colors Available:</b> Black, White, Red, Blue, Grey</p>
+
+    <hr>
+
+    <p><b>Interior:</b> Premium Leather, Ambient Lighting, Digital Cluster</p>
+    <p><b>Infotainment:</b> Touchscreen, Apple CarPlay, Android Auto</p>
+    <p><b>Safety:</b> ABS, Airbags, Lane Assist, Collision Warning</p>
+    <p><b>Comfort:</b> Climate Control, Heated Seats, Sunroof</p>
+    `;
+
+    new bootstrap.Modal(document.getElementById('carModal')).show();
+}
+
+// AUTO FILTER FROM INDEX
+window.onload=function(){
+    const saved=localStorage.getItem("selectedBrand");
+
+    if(saved){
+        displayCars(saved);
+        localStorage.removeItem("selectedBrand");
+    } else {
+        displayCars("all");
+    }
+};
+</script>
+
+</body>
+</html>

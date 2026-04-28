@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Finance Schemes - PakAutos</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+  padding: 15px 0;
+}
+
+.navbar-brand {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* HEADER */
+.header {
+  padding: 120px 20px 40px;
+}
+
+.back-link {
+  color: #aaa;
+  text-decoration: none;
+}
+
+.bank-title {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.subtitle {
+  color: #aaa;
+}
+
+/* MAIN CARD */
+.main-card {
+  background: #0b0b0b;
+  border-radius: 25px;
+  padding: 40px;
+  margin: 40px auto;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* SCHEME TABS */
+#schemeTabs button {
+  margin: 5px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  border: none;
+  background: #1a1a1a;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#schemeTabs button:hover,
+#schemeTabs button.active {
+  background: #fff;
+  color: #000;
+}
+
+/* GRID */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.info-box {
+  background: #161616;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.label {
+  color: #888;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.value {
+  font-size: 18px;
+  margin-top: 5px;
+}
+
+/* FEATURES */
+.features {
+  margin-top: 40px;
+}
+
+.feature-item {
+  margin-bottom: 10px;
+}
+
+.feature-item::before {
+  content: "✔";
+  color: #00ff99;
+  margin-right: 10px;
+}
+
+/* APPLY */
+.apply-btn {
+  display: inline-block;
+  margin-top: 30px;
+  background: #fff;
+  color: #000;
+  padding: 10px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">PakAutos</a>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div class="container header">
+  <a href="finance.html" class="back-link">← All Banks</a>
+  <h1 class="bank-title" id="bankName"></h1>
+  <p class="subtitle" id="bankDesc"></p>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+  <div class="main-card">
+
+    <h3 id="schemeTitle"></h3>
+
+    <div id="schemeTabs"></div>
+
+    <div class="info-grid" id="infoGrid"></div>
+
+    <div class="features">
+      <h5>KEY FEATURES</h5>
+      <div id="featuresList"></div>
+    </div>
+
+    <a href="#" class="apply-btn">Apply Now</a>
+
+  </div>
+</div>
+
+<script>
+// GET BANK FROM URL
+const bank = new URLSearchParams(window.location.search).get("bank");
+
+// FULL DATA (ALL BANKS)
+const banks = {
+
+  hbl: {
+    name: "Habib Bank Limited",
+    desc: "Reliable & Fast Financing",
+    schemes: [
+      {title:"HBL Standard", info:[
+        ["TENURE","1-5 Years"],["RATE","21%"],["DOWN","15%"],["MAX","PKR 30M"],["FEE","0.8%"],["INSURANCE","Yes"]],
+        features:["Fast approval","Low markup","Flexible","Trusted bank"]
+      },
+      {title:"HBL Premium", info:[
+        ["TENURE","1-4 Years"],["RATE","22%"],["DOWN","25%"],["MAX","PKR 60M"],["FEE","1%"],["INSURANCE","Full"]],
+        features:["Luxury cars","Priority service","High limits","Quick process"]
+      },
+      {title:"HBL Flexi", info:[
+        ["TENURE","2-6 Years"],["RATE","22%"],["DOWN","20%"],["MAX","PKR 40M"],["FEE","1%"],["INSURANCE","Yes"]],
+        features:["Flexible plans","Easy docs","Nationwide","Reliable"]
+      },
+      {title:"HBL Budget", info:[
+        ["TENURE","5-7 Years"],["RATE","24%"],["DOWN","15%"],["MAX","PKR 25M"],["FEE","0.7%"],["INSURANCE","Yes"]],
+        features:["Low EMI","Affordable","Long tenure","Easy"]
+      },
+      {title:"HBL Quick", info:[
+        ["TENURE","1-3 Years"],["RATE","22%"],["DOWN","30%"],["MAX","PKR 20M"],["FEE","1.2%"],["INSURANCE","Yes"]],
+        features:["Instant approval","Fast disbursement","Less docs","Simple"]
+      }
+    ]
+  },
+
+  ubl: {
+    name: "United Bank Limited",
+    desc: "Your Best Banking Partner",
+    schemes: [
+      {title:"UBL Standard", info:[
+        ["TENURE","1-5 Years"],["RATE","22–24%"],["DOWN","20%"],["MAX","PKR 50M"],["FEE","1%"],["INSURANCE","Yes"]],
+        features:["48hr approval","Flexible","Online apply","Secure"]
+      },
+      {title:"UBL Zero Down", info:[
+        ["TENURE","2-6 Years"],["RATE","24%"],["DOWN","0%"],["MAX","PKR 40M"],["FEE","1.2%"],["INSURANCE","Yes"]],
+        features:["No upfront","Fast","Flexible","Easy"]
+      },
+      {title:"UBL Premium", info:[
+        ["TENURE","1-4 Years"],["RATE","23%"],["DOWN","25%"],["MAX","PKR 70M"],["FEE","1%"],["INSURANCE","Full"]],
+        features:["Luxury cars","High limit","VIP","Priority"]
+      },
+      {title:"UBL Low EMI", info:[
+        ["TENURE","5-7 Years"],["RATE","25%"],["DOWN","20%"],["MAX","PKR 35M"],["FEE","0.9%"],["INSURANCE","Yes"]],
+        features:["Low monthly","Budget","Flexible","Long term"]
+      },
+      {title:"UBL Quick Loan", info:[
+        ["TENURE","1-3 Years"],["RATE","22%"],["DOWN","30%"],["MAX","PKR 20M"],["FEE","1.5%"],["INSURANCE","Yes"]],
+        features:["Instant","Less docs","Fast","Easy"]
+      }
+    ]
+  },
+
+  bankislami: {
+    name: "BankIslami",
+    desc: "Shariah Compliant Financing",
+    schemes: [
+      {title:"Ijarah Basic", info:[
+        ["TENURE","1-5 Years"],["PROFIT","13%"],["DOWN","20%"],["MAX","PKR 25M"],["FEE","1%"],["TAKAFUL","Yes"]],
+        features:["Halal","No interest","Secure","Transparent"]
+      },
+      {title:"Ijarah Plus", info:[
+        ["TENURE","2-6 Years"],["PROFIT","14%"],["DOWN","25%"],["MAX","PKR 30M"],["FEE","1%"],["TAKAFUL","Yes"]],
+        features:["Flexible","Safe","Easy","Shariah compliant"]
+      },
+      {title:"Premium Islamic", info:[
+        ["TENURE","1-4 Years"],["PROFIT","15%"],["DOWN","30%"],["MAX","PKR 40M"],["FEE","1.2%"],["TAKAFUL","Full"]],
+        features:["Luxury","Halal","Premium","Secure"]
+      },
+      {title:"Budget Islamic", info:[
+        ["TENURE","5-7 Years"],["PROFIT","14.5%"],["DOWN","20%"],["MAX","PKR 20M"],["FEE","0.9%"],["TAKAFUL","Yes"]],
+        features:["Low EMI","Affordable","Flexible","Halal"]
+      },
+      {title:"Quick Ijarah", info:[
+        ["TENURE","1-3 Years"],["PROFIT","13.5%"],["DOWN","25%"],["MAX","PKR 15M"],["FEE","1.5%"],["TAKAFUL","Yes"]],
+        features:["Fast","Easy","Minimal docs","Secure"]
+      }
+    ]
+  }
+};
+
+// LOAD PAGE
+if (banks[bank]) {
+  const b = banks[bank];
+
+  document.getElementById("bankName").innerText = b.name;
+  document.getElementById("bankDesc").innerText = b.desc;
+
+  const tabs = document.getElementById("schemeTabs");
+  const grid = document.getElementById("infoGrid");
+  const features = document.getElementById("featuresList");
+  const title = document.getElementById("schemeTitle");
+
+  function loadScheme(i) {
+    const s = b.schemes[i];
+
+    title.innerText = s.title;
+    grid.innerHTML = "";
+    features.innerHTML = "";
+
+    document.querySelectorAll("#schemeTabs button").forEach(btn => btn.classList.remove("active"));
+    document.querySelectorAll("#schemeTabs button")[i].classList.add("active");
+
+    s.info.forEach(item => {
+      grid.innerHTML += `
+        <div class="info-box">
+          <div class="label">${item[0]}</div>
+          <div class="value">${item[1]}</div>
+        </div>`;
+    });
+
+    s.features.forEach(f => {
+      features.innerHTML += `<div class="feature-item">${f}</div>`;
+    });
+  }
+
+  // CREATE TABS (WITH NAMES 🔥)
+  b.schemes.forEach((s, i) => {
+    tabs.innerHTML += `<button onclick="loadScheme(${i})">${s.title}</button>`;
+  });
+
+  loadScheme(0);
+
+} else {
+  document.getElementById("bankName").innerText = "Select a Bank";
+}
+</script>
+
+</body>
+</html>

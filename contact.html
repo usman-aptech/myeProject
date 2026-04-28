@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* ===== GLOBAL ===== */
+body{
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0d0d0d;
+    color: #fff;
+}
+
+/* ===== NAVBAR  ===== */
+.custom-navbar {
+  padding: 15px 0;
+  background: transparent;
+}
+
+.nav-link {
+  color: white !important;
+  margin: 0 12px;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: #ccc !important;
+}
+.navbar-brand img{
+    width:28px;
+    height:28px;
+    object-fit:contain;
+    margin-right:8px;
+}
+
+.nav-link.active::after,
+.nav-link:hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 2px;
+  background: white;
+}
+
+.navbar-brand {
+  color: white !important;
+  font-weight: bold;
+}
+
+.search-icon {
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.navbar-toggler {
+  border-color: white;
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* ===== PAGE ===== */
+.container{
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+h1{
+    text-align: center;
+    font-size: 36px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 40px;
+}
+
+/* ===== CONTACT BOX ===== */
+.contact-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.4s ease;
+}
+
+.contact-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(255,255,255,0.05);
+}
+
+/* ===== FORM ===== */
+.contact-form {
+    flex: 1;
+    padding: 40px;
+}
+
+.contact-form h2 {
+    margin-bottom: 20px;
+    border-left: 3px solid #fff;
+    padding-left: 10px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    background: #000;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: #fff;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+    transform: scale(1.02);
+}
+
+textarea {
+    height: 120px;
+    resize: none;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    background: #fff;
+    color: #000;
+    padding: 12px 20px;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #ccc;
+    transform: translateY(-2px);
+}
+
+/* ===== INFO ===== */
+.contact-info {
+    flex: 1;
+    padding: 40px;
+    background: #000;
+    border-left: 1px solid #222;
+}
+
+.contact-info h2 {
+    margin-bottom: 20px;
+    border-left: 3px solid #fff;
+    padding-left: 10px;
+}
+
+.info-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* ===== MOBILE ===== */
+@media(max-width: 768px) {
+    .contact-wrapper {
+        flex-direction: column;
+    }
+
+    .contact-info {
+        border-left: none;
+        border-top: 1px solid #222;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+<div class="container">
+<a class="navbar-brand" href="#">
+<img src="images/pk.png">
+PakAuto
+</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center" id="navMenu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="brand.html">Brands</a></li>
+        <li class="nav-item"><a class="nav-link" href="compare.html">Comparasion</a></li>
+        <li class="nav-item"><a class="nav-link" href="finance.html">Finance</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="d-none d-lg-block">
+      <i class="bi bi-search search-icon"></i>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== CONTENT ===== -->
+<div class="container">
+    <h1>CONTACT US</h1>
+    <p class="subtitle">Reach out for premium cars & services</p>
+
+    <div class="contact-wrapper">
+
+        <!-- FORM -->
+        <div class="contact-form">
+            <h2>Send Message</h2>
+
+            <!-- ONLY CHANGE: added id -->
+            <form id="contactForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Full Name">
+                </div>
+
+                <div class="form-group">
+                    <input type="text" placeholder="Email Address">
+                </div>
+
+                <div class="form-group">
+                    <input type="tel" placeholder="Phone Number">
+                </div>
+
+                <div class="form-group">
+                    <textarea placeholder="Your Message"></textarea>
+                </div>
+
+                <button class="btn">SEND MESSAGE</button>
+            </form>
+        </div>
+
+        <!-- INFO -->
+        <div class="contact-info">
+            <h2>Contact Info</h2>
+
+            <div class="info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                Karachi, Pakistan
+            </div>
+
+            <div class="info-item">
+                <i class="fa-solid fa-phone"></i>
+                +92 300 1234567
+            </div>
+
+            <div class="info-item">
+                <i class="fa-solid fa-envelope"></i>
+                AutoWorld409@gmail.com
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ===== FORM VALIDATION ONLY ===== -->
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = document.querySelector('input[placeholder="Full Name"]');
+    let email = document.querySelector('input[placeholder="Email Address"]');
+    let phone = document.querySelector('input[placeholder="Phone Number"]');
+    let message = document.querySelector('textarea');
+
+    document.querySelectorAll(".error-msg").forEach(el => el.remove());
+
+    let valid = true;
+
+    function showError(input, msg){
+        let error = document.createElement("div");
+        error.className = "error-msg";
+        error.style.color = "red";
+        error.style.fontSize = "13px";
+        error.innerText = msg;
+        input.parentElement.appendChild(error);
+    }
+
+    if(name.value.trim() === ""){
+        showError(name, "Name is required");
+        valid = false;
+    }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(!email.value.match(emailPattern)){
+        showError(email, "Enter a valid email");
+        valid = false;
+    }
+
+    if(phone.value.trim().length < 10){
+        showError(phone, "Enter a valid phone number");
+        valid = false;
+    }
+
+    if(message.value.trim() === ""){
+        showError(message, "Message cannot be empty");
+        valid = false;
+    }
+
+    if(valid){
+        alert("Your message has been received. We will contact you via email.");
+        document.getElementById("contactForm").reset();
+    }
+});
+</script>
+
+</body>
+</html>

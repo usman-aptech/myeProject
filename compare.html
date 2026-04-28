@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Comparison Pro</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+body { background:#000; color:#fff; font-family:'Segoe UI'; }
+h1 { font-weight:600; }
+
+/* NAVBAR */
+.custom-navbar { padding:15px 0; background:transparent; }
+.nav-link { color:white !important; margin:0 12px; position:relative; }
+.nav-link:hover { color:#ccc !important; }
+.nav-link.active::after,
+.nav-link:hover::after {
+    content:""; position:absolute; left:0; bottom:-5px;
+    width:100%; height:2px; background:white;
+}
+.navbar-brand { color:white !important; font-weight:bold; }
+.search-icon { color:white; font-size:18px; cursor:pointer; }
+.navbar-toggler { border-color:white; }
+.navbar-toggler-icon { filter:invert(1); }
+.navbar-brand img{
+    width:28px;
+    height:28px;
+    object-fit:contain;
+    margin-right:8px;
+}
+/* Cards */
+.card {
+    background:#0a0a0a;
+    border:1px solid #222;
+    border-radius:12px;
+    transition:0.3s;
+}
+.card:hover { transform:translateY(-5px); border-color:#fff; }
+.selected { border:2px solid #fff !important; }
+.card h5, .card p { color:#fff; }
+
+/* Images */
+img {
+    height:180px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+/* Buttons */
+.btn-white {
+    background:transparent;
+    color:#fff;
+    border:1px solid #fff;
+}
+.btn-white:hover {
+    background:#fff;
+    color:#000;
+}
+.btn-outline-light:hover {
+    background:#fff;
+    color:#000;
+}
+
+/* Hint */
+#compareHint span {
+    border:1px solid #fff;
+    padding:6px 14px;
+    border-radius:20px;
+}
+
+/* Table */
+.table th, .table td {
+    background:#0a0a0a;
+    color:#fff;
+}
+
+/* Modal */
+.modal-content {
+    background:#0a0a0a;
+    color:#fff;
+}
+
+/* Animation */
+.modal.fade .modal-dialog {
+    transform:scale(0.95);
+    transition:0.3s;
+}
+.modal.show .modal-dialog {
+    transform:scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+<div class="container">
+<a class="navbar-brand" href="#">
+<img src="images/pk.png">
+PakAuto
+</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse justify-content-center" id="navMenu">
+<ul class="navbar-nav">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="brand.html">Brands</a></li>
+<li class="nav-item"><a class="nav-link active" href="compare.html">Comparasion</a></li>
+<li class="nav-item"><a class="nav-link" href="finance.html">Finance</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+</div>
+
+<div class="d-none d-lg-block">
+<i class="bi bi-search search-icon"></i>
+</div>
+</div>
+</nav>
+
+<div class="container py-4">
+
+<h1 class="text-center mb-4">PakAutos Compare</h1>
+
+<div class="text-center mb-3">
+<button class="btn btn-white m-1" onclick="filterCars('all')">All</button>
+<button class="btn btn-white m-1" onclick="filterCars('BMW')">BMW</button>
+<button class="btn btn-white m-1" onclick="filterCars('Mercedes')">Mercedes</button>
+<button class="btn btn-white m-1" onclick="filterCars('Audi')">Audi</button>
+<button class="btn btn-white m-1" onclick="filterCars('Bugatti')">Bugatti</button>
+</div>
+
+<div id="compareHint" class="text-center mb-3">
+<span>Select 3 cars to compare (0/3)</span>
+</div>
+
+<div class="row" id="carContainer"></div>
+
+</div>
+
+<!-- MODALS -->
+<div class="modal fade" id="detailsModal">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 id="modalTitle"></h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body" id="modalBody"></div>
+</div>
+</div>
+</div>
+
+<div class="modal fade" id="interiorModal">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 id="interiorTitle"></h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body" id="interiorBody"></div>
+</div>
+</div>
+</div>
+
+<div class="modal fade" id="compareModal">
+<div class="modal-dialog modal-fullscreen">
+<div class="modal-content">
+
+<div class="modal-header">
+<h4>Car Comparison</h4>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<table class="table table-bordered text-center">
+<thead>
+<tr>
+<th>Name</th>
+<th>Brand</th>
+<th>Speed</th>
+<th>HP</th>
+<th>Price</th>
+<th>Fuel</th>
+<th>Capacity</th>
+<th>Consumption</th>
+</tr>
+</thead>
+<tbody id="compareTable"></tbody>
+</table>
+</div>
+
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let currentFilter='all';
+
+const cars=[
+// (same cars as before — unchanged)
+{ name:"BMW M3", brand:"BMW", speed:290, hp:473, price:75000, fuelType:"Petrol", fuelCapacity:59, fuelConsumption:12, img:"images/BMW M3.png" },
+{ name:"BMW i8", brand:"BMW", speed:250, hp:369, price:147500, fuelType:"Hybrid", fuelCapacity:42, fuelConsumption:20, img:"images/BMW I8.png" },
+{ name:"BMW X5 M", brand:"BMW", speed:285, hp:617, price:105000, fuelType:"Petrol", fuelCapacity:83, fuelConsumption:8, img:"images/BMW X5 M.png" },
+{ name:"BMW M2", brand:"BMW", speed:285, hp:453, price:65000, fuelType:"Petrol", fuelCapacity:52, fuelConsumption:11, img:"images/bmw m2.png" },
+{ name:"BMW M4 Convertible", brand:"BMW", speed:280, hp:503, price:95000, fuelType:"Petrol", fuelCapacity:59, fuelConsumption:10, img:"images/bmw m4.png" },
+
+{ name:"GLA", brand:"Mercedes", speed:210, hp:156, price:9000000, fuelType:"Petrol", fuelCapacity:50, fuelConsumption:16, img:"images/gla.png" },
+{ name:"C-Class", brand:"Mercedes", speed:250, hp:255, price:45000, fuelType:"Petrol", fuelCapacity:66, fuelConsumption:14, img:"images/benz c-class.png" },
+{ name:"E-Class", brand:"Mercedes", speed:250, hp:255, price:55000, fuelType:"Petrol", fuelCapacity:66, fuelConsumption:13, img:"images/benz e-class.png" },
+{ name:"S-Class", brand:"Mercedes", speed:250, hp:429, price:110000, fuelType:"Petrol", fuelCapacity:76, fuelConsumption:11, img:"images/s-class.png" },
+{ name:"G-Wagon", brand:"Mercedes", speed:220, hp:416, price:140000, fuelType:"Petrol", fuelCapacity:100, fuelConsumption:6, img:"images/g-wagon.png" },
+{ name:"AMG GT", brand:"Mercedes", speed:310, hp:523, price:120000, fuelType:"Petrol", fuelCapacity:75, fuelConsumption:9, img:"images/amg.png" },
+
+{ name:"Audi A6", brand:"Audi", speed:250, hp:335, price:60000, fuelType:"Petrol", fuelCapacity:65, fuelConsumption:12, img:"images/audi a6.png" },
+{ name:"Audi A7", brand:"Audi", speed:250, hp:335, price:70000, fuelType:"Petrol", fuelCapacity:73, fuelConsumption:11, img:"images/audi a7.png" },
+{ name:"Audi A8", brand:"Audi", speed:250, hp:335, price:90000, fuelType:"Petrol", fuelCapacity:82, fuelConsumption:10, img:"images/audi a8.png" },
+{ name:"Audi Q2", brand:"Audi", speed:210, hp:148, price:35000, fuelType:"Petrol", fuelCapacity:50, fuelConsumption:15, img:"images/audi q2.png" },
+{ name:"Audi Q3", brand:"Audi", speed:230, hp:228, price:40000, fuelType:"Petrol", fuelCapacity:60, fuelConsumption:13, img:"images/audi q3.png" },
+
+{ name:"Chiron", brand:"Bugatti", speed:420, hp:1479, price:3000000, fuelType:"Petrol", fuelCapacity:100, fuelConsumption:4, img:"images/chiran.png" },
+{ name:"Veyron", brand:"Bugatti", speed:407, hp:1001, price:1700000, fuelType:"Petrol", fuelCapacity:100, fuelConsumption:5, img:"images/veyron.png" },
+{ name:"Bolide", brand:"Bugatti", speed:500, hp:1825, price:4500000, fuelType:"Petrol", fuelCapacity:100, fuelConsumption:"Track only", img:"images/bb.png" },
+{ name:"Divo", brand:"Bugatti", speed:380, hp:1500, price:5000000, fuelType:"Petrol", fuelCapacity:100, fuelConsumption:4, img:"images/bugatti divo.png" },
+{ name:"Mistral", brand:"Bugatti", speed:420, hp:1600, price:5000000, fuelType:"Petrol", fuelCapacity:100, fuelConsumption:4, img:"images/bugatti mistral.png" }
+];
+
+let selectedCars=[];
+
+function updateHint(){document.getElementById("compareHint").innerHTML=`<span>Select 3 cars to compare (${selectedCars.length}/3)</span>`;}
+function displayCars(filter){const c=document.getElementById("carContainer");c.innerHTML="";cars.filter(x=>filter==='all'||x.brand===filter).forEach((car,i)=>{c.innerHTML+=`<div class="col-md-4 mb-4"><div class="card p-2 ${selectedCars.includes(car)?'selected':''}"><img src="${car.img}" class="w-100"><h5>${car.name}</h5><p>${car.brand}</p><button class="btn btn-white w-100 mb-2" onclick="selectCar(${i})">Compare</button><button class="btn btn-outline-light w-100 mb-2" onclick="showDetails(${i})">Details</button><button class="btn btn-white w-100" onclick="showInterior(${i})">Interior</button></div></div>`;});}
+function selectCar(i){const car=cars[i];if(selectedCars.includes(car)){selectedCars=selectedCars.filter(c=>c!==car);}else{if(selectedCars.length>=3){alert("You can compare only 3 cars");return;}selectedCars.push(car);}updateTable();displayCars(currentFilter);updateHint();if(selectedCars.length===3){new bootstrap.Modal(document.getElementById('compareModal')).show();}}
+function updateTable(){const t=document.getElementById("compareTable");t.innerHTML="";selectedCars.forEach(car=>{t.innerHTML+=`<tr><td>${car.name}</td><td>${car.brand}</td><td>${car.speed}</td><td>${car.hp}</td><td>$${car.price.toLocaleString()}</td><td>${car.fuelType}</td><td>${car.fuelCapacity}</td><td>${car.fuelConsumption}</td></tr>`;});}
+function showDetails(i){const car=cars[i];document.getElementById("modalTitle").innerText=car.name;document.getElementById("modalBody").innerHTML=`<img src="${car.img}" class="w-100 mb-3"><p><b>Brand:</b> ${car.brand}</p><p><b>Speed:</b> ${car.speed} km/h</p><p><b>HP:</b> ${car.hp}</p><p><b>Price:</b> $${car.price.toLocaleString()}</p>`;new bootstrap.Modal(document.getElementById('detailsModal')).show();}
+
+/* 🔥 UPGRADED INTERIOR */
+function showInterior(i){
+    const car = cars[i];
+    document.getElementById("interiorTitle").innerText = car.name;
+
+    document.getElementById("interiorBody").innerHTML = `
+    <img src="${car.img}" class="w-100 mb-3">
+
+    <p><b>Interior Design:</b> Premium luxury cabin with high-end materials</p>
+    <p><b>Seats:</b> Leather seats with memory & electric adjustment</p>
+    <p><b>Ambient Lighting:</b> Multi-color customizable lighting</p>
+
+    <hr>
+
+    <p><b>Infotainment:</b> Large touchscreen display with navigation</p>
+    <p><b>Sound System:</b> Premium surround speakers</p>
+    <p><b>Connectivity:</b> Apple CarPlay & Android Auto</p>
+
+    <hr>
+
+    <p><b>Climate Control:</b> Dual/Quad zone climate control</p>
+    <p><b>Steering:</b> Multifunction steering wheel</p>
+    <p><b>Dashboard:</b> Digital instrument cluster</p>
+
+    <hr>
+
+    <ul>
+        <li>Heated & ventilated seats</li>
+        <li>Wireless charging</li>
+        <li>Panoramic sunroof</li>
+        <li>Rear entertainment system</li>
+        <li>Soft-touch materials</li>
+    </ul>
+    `;
+
+    new bootstrap.Modal(document.getElementById('interiorModal')).show();
+}
+
+function filterCars(b){currentFilter=b;displayCars(b);}
+displayCars('all');updateHint();
+</script>
+
+</body>
+</html>

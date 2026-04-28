@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+body { background-color:#000; margin:0; padding:0; font-family:Arial; color:#fff; }
+
+.custom-navbar { margin-top:15px; transition:all 0.4s ease; }
+.navbar { background:transparent !important; }
+
+.nav-link { color:white !important; margin:0 12px; position:relative; }
+.nav-link:hover { color:#ccc !important; }
+
+.nav-link.active::after,
+.nav-link:hover::after {
+content:""; position:absolute; left:0; bottom:-5px; width:100%; height:2px; background:white;
+}
+
+.navbar-brand { color:white !important; font-weight:bold; }
+.search-icon { color:white; font-size:18px; cursor:pointer; }
+
+.navbar-toggler { border-color:white; }
+.navbar-toggler-icon { filter:invert(1); }
+
+.nav-hidden { transform:translateY(-100%); opacity:0; }
+.nav-visible { transform:translateY(0); opacity:1; }
+
+.hero {
+height:100vh;
+background:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') center/cover no-repeat;
+display:flex; justify-content:center; align-items:center; text-align:center;
+}
+
+.hero h1 { font-size:3.5rem; font-weight:700; }
+.hero p { color:#ccc; letter-spacing:3px; margin-bottom:25px; }
+
+.passion-section {
+padding:5rem 2rem;
+text-align:center;
+background:linear-gradient(180deg,#000 0%,#0a0a0a 100%);
+}
+
+.cards-container { display:flex; flex-wrap:wrap; gap:25px; justify-content:center; }
+
+.card {
+position:relative; width:240px; aspect-ratio:4/5;
+overflow:hidden; border-radius:18px; text-decoration:none; color:#fff;
+border:1px solid rgba(255,255,255,0.08);
+transition:0.4s;
+}
+
+.card img { width:100%; height:100%; object-fit:cover; transition:0.7s; }
+
+.card .overlay {
+position:absolute; inset:0;
+background:linear-gradient(to top,rgba(0,0,0,0.85),rgba(0,0,0,0.2),transparent);
+}
+
+.card h3 { position:absolute; bottom:20px; left:20px; }
+
+.card:hover { transform:translateY(-12px) scale(1.02); }
+.card:hover img { transform:scale(1.1); }
+
+.footer { background:#000; padding:60px 0 20px; text-align:center; }
+
+@media(max-width:600px){
+.cards-container { flex-direction:column; align-items:center; }
+}
+</style>
+</head>
+
+<body>
+
+<nav id="navbar" class="navbar navbar-expand-lg fixed-top custom-navbar nav-visible">
+<div class="container">
+
+<a class="navbar-brand d-flex align-items-center" href="#">
+<img src="images/pk.png" class="me-2" style="height:32px; width:auto;">
+PakAuto
+</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse justify-content-center" id="navMenu">
+<ul class="navbar-nav">
+<li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="brand.html">Brand</a></li>
+<li class="nav-item"><a class="nav-link" href="compare.html">Comparasion</a></li>
+<li class="nav-item"><a class="nav-link" href="finance.html">Finance</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+</div>
+
+<div class="d-none d-lg-block">
+<i class="bi bi-search search-icon"></i>
+</div>
+
+</div>
+</nav>
+
+<section class="hero">
+<div class="container text-center">
+<h1>Drive Your Destination</h1>
+<p>Guide. Discover. Drive. Swipe.</p>
+<a href="brand.html" class="btn btn-outline-light">Explore Now</a>
+</div>
+</section>
+
+<section class="passion-section">
+<h2>What drives your passion?</h2>
+
+<div class="cards-container">
+
+<a href="brand.html" class="card" onclick="setBrand('BMW')">
+<div class="overlay"></div>
+<img src="https://images.pexels.com/photos/13785111/pexels-photo-13785111.jpeg">
+<h3>Speed</h3>
+</a>
+
+<a href="brand.html" class="card" onclick="setBrand('Audi')">
+<div class="overlay"></div>
+<img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800">
+<h3>Durability</h3>
+</a>
+
+<a href="brand.html" class="card" onclick="setBrand('Bugatti')">
+<div class="overlay"></div>
+<img src="https://images.pexels.com/photos/35297914/pexels-photo-35297914.jpeg?w=800">
+<h3>Luxury</h3>
+</a>
+
+<a href="brand.html" class="card" onclick="setBrand('Mercedes')">
+<div class="overlay"></div>
+<img src="https://images.pexels.com/photos/33603525/pexels-photo-33603525.jpeg?w=800">
+<h3>Efficiency</h3>
+</a>
+
+</div>
+</section>
+
+<footer class="footer">
+<p>© 2026 PakAuto. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function setBrand(brand){
+localStorage.setItem("selectedBrand", brand);
+}
+
+let lastScroll=0;
+const navbar=document.getElementById("navbar");
+
+window.addEventListener("scroll",()=>{
+let currentScroll=window.pageYOffset;
+if(currentScroll>lastScroll){ navbar.classList.add("nav-hidden"); }
+else{ navbar.classList.remove("nav-hidden"); }
+lastScroll=currentScroll;
+});
+</script>
+
+</body>
+</html>
